@@ -15,12 +15,12 @@ from qiskit.quantum_info import Statevector, partial_trace, DensityMatrix
 
 plt.ion()
 
-def create_bell_state_circuit():
+def create_bell_state_circuit(qc):
     """Create a quantum circuit that generates a Bell state (entangled state)."""
-    qc = QuantumCircuit(2, 2)
+    # qc = QuantumCircuit(2, 2)
     
-    qc.h(0)
-    qc.cx(0, 1)
+    # qc.h(0)
+    # qc.cx(0, 1)
     
     qc.measure_all()
     
@@ -44,9 +44,9 @@ def visualize_circuit(qc):
     # plt.savefig('bell_state_circuit.png', dpi=300, bbox_inches='tight')
     # plt.show()
 
-def simulate_and_plot_states():
+def simulate_and_plot_states(qc_statevector):
     """Simulate the quantum circuit and plot the resulting states on Bloch spheres."""
-    qc_statevector = create_bell_state_statevector()
+    # qc_statevector = create_bell_state_statevector()
     
     simulator = AerSimulator(method='statevector')
     
@@ -56,13 +56,13 @@ def simulate_and_plot_states():
     print(f"Statevector: {statevector}")
     print(f"Probabilities: {statevector.probabilities()}")
     
-    density_matrix = DensityMatrix(statevector)
+    # density_matrix = DensityMatrix(statevector)
     
-    rho_0 = partial_trace(density_matrix, [1])
-    rho_1 = partial_trace(density_matrix, [0])
+    # rho_0 = partial_trace(density_matrix, [1])
+    # rho_1 = partial_trace(density_matrix, [0])
     
-    print(f"\nReduced density matrix of qubit 0:\n{rho_0}")
-    print(f"Reduced density matrix of qubit 1:\n{rho_1}")
+    # print(f"\nReduced density matrix of qubit 0:\n{rho_0}")
+    # print(f"Reduced density matrix of qubit 1:\n{rho_1}")
     
     fig1 = plot_bloch_multivector(statevector, title='Bell State |Ψ⟩ = (1/√2)(|00⟩ + |11⟩)')
     fig1.savefig('bell_state_bloch_spheres.png', dpi=300, bbox_inches='tight')
@@ -73,9 +73,9 @@ def simulate_and_plot_states():
     print("appear at the center of the Bloch sphere with no preferred direction.")
     print("This demonstrates the entanglement - measuring one qubit affects the other!")
 
-def run_measurement_simulation():
+def run_measurement_simulation(qc):
     """Run the measurement simulation to show correlation."""
-    qc = create_bell_state_circuit()
+    # qc = create_bell_state_circuit()
     
     simulator = AerSimulator()
     compiled_circuit = transpile(qc, simulator)
@@ -93,30 +93,35 @@ def run_measurement_simulation():
     plt.ylabel('Count')
     plt.title('Bell State Measurement Results\nShowing Perfect Correlation')
     plt.grid(True, alpha=0.3)
-    plt.savefig('bell_state_measurements.png', dpi=300, bbox_inches='tight')
+    # plt.savefig('bell_state_measurements.png', dpi=300, bbox_inches='tight')
     plt.show()
 
-def main():
+if __name__ == "__main__":
+# def main():
     """Main function to run the entanglement simulation."""
     print("Quantum Entanglement Simulation")
     print("=" * 40)
+
+    qc_statevector = create_bell_state_statevector()
+
+    qc_circuit = qc_statevector.copy()  # Create a copy for measurement simulation
     
-    qc = create_bell_state_circuit()
+    qc_circuit = create_bell_state_circuit(qc_circuit)
     
-    print("\n1. Visualizing the Bell State Circuit...")
-    visualize_circuit(qc)
+    # print("\n1. Visualizing the Bell State Circuit...")
+    # visualize_circuit(qc)
     
     print("\n2. Simulating quantum states and plotting on Bloch spheres...")
-    simulate_and_plot_states()
+    # simulate_and_plot_states(qc_statevector)
     
     print("\n3. Running measurement simulation...")
-    run_measurement_simulation()
+    run_measurement_simulation(qc_circuit)
     
     print("\nSimulation completed!")
-    print("Generated files:")
-    print("- bell_state_circuit.png")
-    print("- bell_state_bloch_spheres.png") 
-    print("- bell_state_measurements.png")
+    # print("Generated files:")
+    # print("- bell_state_circuit.png")
+    # print("- bell_state_bloch_spheres.png") 
+    # print("- bell_state_measurements.png")
 
 if __name__ == "__main__":
     # main()
